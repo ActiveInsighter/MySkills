@@ -22,7 +22,7 @@ try {
     assert.equal(r.content[0].text, await fetch(skill.skill_url).then(r => r.text()));
     assert.ok(r.structuredContent.available_files.length > 0);
   }
-  for (const [name, path] of [['shadcn', 'rules/base-vs-radix.md'], ['vercel-react-best-practices', 'rules/async-parallel.md']]) {
+  for (const [name, path] of [['shadcn', 'rules/base-vs-radix.md'], ['vercel-react-best-practices', 'rules/async-parallel.md'], ['myfumadocs', 'references/mermaid.md']]) {
     const r = await client.callTool({ name: 'read_skill', arguments: { name, path } });
     assert.equal(r.content[0].text, await readFile(`skills/${name}/${path}`, 'utf8'));
   }
@@ -30,6 +30,13 @@ try {
   assert.equal(text(originalByLink), await readFile('skills/shadcn/SKILL.md', 'utf8'));
   const filtered = await client.callTool({ name: 'list_skills', arguments: { query: '组件' } });
   assert.ok(filtered.structuredContent.skills.some(s => s.name === 'shadcn'));
+  const diagramSkills = await client.callTool({ name: 'list_skills', arguments: { query: 'Mermaid block-beta' } });
+  assert.ok(diagramSkills.structuredContent.skills.some(s => s.name === 'myfumadocs'));
+  const guideUrl = origin + '/docs/skills/myfumadocs/references/mermaid';
+  assert.equal((await fetch(guideUrl)).status, 200);
+  const guideExport = await fetch(guideUrl + '.md');
+  assert.equal(guideExport.status, 200);
+  assert.match(await guideExport.text(), /^block-beta$/m);
   for (const args of [{ name: 'unknown' }, { name: 'shadcn', path: '../supabase/SKILL.md' }, { name: 'shadcn', path: 'assets/shadcn.png' }]) assert.equal((await client.callTool({ name: 'read_skill', arguments: args })).isError, true);
   console.log('PASS discovery -> selected entry -> referenced rule; all cataloged Skills match local files byte for byte');
 

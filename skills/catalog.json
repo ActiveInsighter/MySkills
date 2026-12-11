@@ -2,11 +2,15 @@
   {
     "id": "myfumadocs",
     "title": "MyFumadocs 文档与组件写法",
-    "description": "Fumadocs Markdown/MDX、数学公式、九类官方组件（含文件树），以及 Exam Docs 题目与解答、Study Docs 思维导图与单词卡。",
+    "description": "Fumadocs Markdown/MDX、数学公式、Mermaid 图表、九类官方组件（含文件树），以及 Exam Docs 题目与解答、Study Docs 思维导图与单词卡。",
     "tags": [
       "Fumadocs",
       "MDX",
       "Markdown",
+      "Mermaid",
+      "图表",
+      "流程图",
+      "block-beta",
       "数学公式",
       "公式",
       "dollar",

@@ -38,6 +38,12 @@ test('all Skills preserve every original resource and expose reference pages', a
   const custom = pages.find(p => p.url === '/docs/skills/myfumadocs/references/custom-components');
   assert.ok(myfumadocs, 'MyFumadocs entry is published');
   assert.ok(custom, 'MyFumadocs custom reference is published');
+  const mermaid = pages.find(p => p.url === '/docs/skills/myfumadocs/references/mermaid');
+  assert.ok(mermaid, 'Mermaid guide has its own reading page');
+  assert.match(myfumadocs.raw, /\/docs\/skills\/myfumadocs\/references\/mermaid/);
+  assert.match(mermaid.raw, /\/docs\/skills\/myfumadocs\/references\/custom-components/);
+  assert.ok(summaries.find(s => s.name === 'myfumadocs').tags.includes('Mermaid'));
+  assert.match(mermaid.raw, /^block-beta$/m);
   assert.match(myfumadocs.raw, /\/docs\/skills\/myfumadocs\/references\/custom-components/);
   assert.match(myfumadocs.raw, /\$\.\.\.\$/);
   assert.match(myfumadocs.raw, /### 9\. Files \/ Folder \/ File/);
