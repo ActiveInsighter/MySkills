@@ -56,7 +56,7 @@ flowchart LR
 ```
 ~~~
 
-Mermaid 用于流程图；Study Docs 交互思维导图使用 [`MindMap`](references/custom-components.md)。使用 Mermaid 前启用相应渲染插件。
+需要选图、绘制或修复 Mermaid 时，按需读取 [Mermaid 图表写作规范](references/mermaid.md)：包含流程、固定布局、时序、数据图、移动端与 Markdown 导出验证。Study Docs 交互思维导图使用 [`MindMap`](references/custom-components.md)。目标工程未启用 Mermaid 渲染时，不假定代码围栏会显示为图。
 
 ## 官方组件
 

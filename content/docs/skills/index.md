@@ -1,14 +1,15 @@
 ---
 title: Skills
-description: 两个 Fumadocs 项目相关的 10 个共用 Skill，按任务选择并读取。
+description: 两个 Fumadocs 项目相关的 11 个 Skill，按任务选择并读取。
 ---
 
-以下 Skill 从本机共用 Skill 目录迁入，保留原始入口、规则、参考文件和配套资源。
+以下 Skill 包含可直接使用的规则、示例和参考资料。
 
 ## 按任务选择
 
 | Skill | 名称 | 适用场景 |
 | --- | --- | --- |
+| [MyFumadocs 文档与组件写法](/docs/skills/myfumadocs) | `myfumadocs` | Fumadocs Markdown/MDX、数学公式、Mermaid 图表、九类官方组件（含文件树），以及 Exam Docs 题目与解答、Study Docs 思维导图与单词卡。 |
 | [前端视觉设计](/docs/skills/frontend-design) | `frontend-design` | 设计有明确风格的网页与界面，处理布局、排版和视觉方向。 |
 | [shadcn 组件开发](/docs/skills/shadcn) | `shadcn` | 使用 shadcn 与 Base UI 组合组件、处理样式、表单和设计系统。 |
 | [设计系统架构](/docs/skills/design-system-patterns) | `design-system-patterns` | 组织设计 Token、主题和组件架构，维护两个 Fumadocs 站点的一致性。 |
